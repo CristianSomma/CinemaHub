@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Locandina non disponibile">
+  <defs>
+    <linearGradient id="sfondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#29231c"/>
+      <stop offset="1" stop-color="#0c0a08"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#sfondo)"/>
+  <rect x="170" y="230" width="260" height="210" rx="20" fill="none" stroke="#c5a36b" stroke-width="9" opacity=".8"/>
+  <path d="M248 285v100l92-50z" fill="#c5a36b"/>
+  <text x="300" y="530" fill="#f2eee7" font-family="Arial,sans-serif" font-size="38" font-weight="700" text-anchor="middle">CINEMAHUB</text>
+  <text x="300" y="575" fill="#aaa39a" font-family="Arial,sans-serif" font-size="19" text-anchor="middle" letter-spacing="5">POSTER UNAVAILABLE</text>
+</svg>

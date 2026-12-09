@@ -1,0 +1,364 @@
+/* card-08 - Colorlib
+ * Every style this snippet uses, and nothing else. No framework, no build step.
+ */
+
+/* Keeps a host page's framework base styles (Bootstrap's reboot) off this
+   snippet: every element starts from the browser default, then this sheet
+   styles it. On its own page it changes nothing. */
+:where(html)
+  :is(
+    html,
+    body,
+    div,
+    span,
+    p,
+    a,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    label,
+    input,
+    select,
+    option,
+    optgroup,
+    textarea,
+    button,
+    form,
+    fieldset,
+    legend,
+    ul,
+    ol,
+    li,
+    dl,
+    dt,
+    dd,
+    figure,
+    figcaption,
+    section,
+    article,
+    header,
+    footer,
+    nav,
+    main,
+    aside,
+    strong,
+    b,
+    em,
+    i,
+    small,
+    sub,
+    sup,
+    blockquote,
+    pre,
+    code,
+    picture,
+    progress,
+    output,
+    summary,
+    details,
+    address,
+    abbr,
+    mark
+  ),
+:is(html, body) {
+  all: revert;
+}
+:where(html) input::-webkit-datetime-edit,
+:where(html) input::-webkit-datetime-edit-fields-wrapper,
+:where(html) input::-webkit-datetime-edit-text,
+:where(html) input::-webkit-datetime-edit-month-field,
+:where(html) input::-webkit-datetime-edit-day-field,
+:where(html) input::-webkit-datetime-edit-year-field {
+  all: revert;
+}
+/* Chrome maps the hidden attribute to display:none below author styles, so the
+   revert above would show every hidden element. Put it back at the weight of
+   one class: the snippet's own class rules can still override it, as they
+   could the browser default. */
+:where(html) [hidden]:where(:not([hidden="until-found" i])) {
+  display: none;
+}
+:where(html) :is(img, svg) {
+  vertical-align: revert;
+}
+:where(html)
+  :is(img, table, thead, tbody, tfoot, tr, th, td, caption, hr, iframe, video) {
+  box-sizing: revert;
+}
+:where(html) img {
+  border-style: revert;
+}
+:where(html) table {
+  border-collapse: revert;
+  caption-side: revert;
+}
+:where(html) caption {
+  padding-top: revert;
+  padding-bottom: revert;
+  color: revert;
+  text-align: revert;
+}
+:where(html) th {
+  text-align: revert;
+}
+:where(html) :is(thead, tbody, tfoot, tr, td, th) {
+  border-color: revert;
+  border-style: revert;
+  border-width: revert;
+}
+:where(html) hr {
+  margin: revert;
+  color: revert;
+  background-color: revert;
+  border: revert;
+  opacity: revert;
+  height: revert;
+  overflow: revert;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.cl-icon {
+  height: 1em;
+  width: auto;
+  fill: currentColor;
+  display: inline-block;
+}
+
+body {
+  margin: 0;
+  background: #111210;
+  font-family:
+    "Space Grotesk",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+.movie-card-demo {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(36px, 6vw, 72px) 16px;
+  color: #f4f1ea;
+}
+
+.movie-card-demo__head {
+  margin-bottom: 32px;
+}
+
+.movie-card-demo__eyebrow {
+  margin: 0;
+  color: #d9f99d;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.movie-card-demo__title {
+  max-width: 640px;
+  margin: 8px 0 0;
+  font-size: clamp(30px, 4.4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.movie-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin: clamp(25px, 1vw, 50px) 0 !important;
+  padding: 0;
+  list-style: none;
+}
+
+.movie-card {
+  --movie-card-accent: #d9f99d;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 400px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #2a2c28;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.5;
+  isolation: isolate;
+}
+
+.movie-card *,
+.movie-card *::before,
+.movie-card *::after {
+  box-sizing: border-box;
+}
+
+.movie-card__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.movie-card__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0) 30%,
+    rgba(0, 0, 0, 0.35) 55%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+  transition: background-color 0.4s ease;
+}
+
+.movie-card__tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.movie-card__content {
+  width: 100%;
+  padding: 22px 22px 24px;
+}
+
+.movie-card__kicker {
+  margin: 0 0 4px;
+  color: var(--movie-card-accent);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.movie-card__title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.movie-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.movie-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 22px;
+}
+
+.movie-card__link:focus-visible {
+  outline: none;
+}
+
+.movie-card__link:focus-visible::after {
+  outline: 3px solid var(--movie-card-accent);
+  outline-offset: -5px;
+}
+
+.movie-card__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s ease,
+    opacity 0.35s ease;
+}
+
+.movie-card__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.movie-card__text {
+  margin: 10px 0 0;
+  color: #f1efe8;
+  font-size: 15px;
+}
+
+.movie-card__facts {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.movie-card__facts span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--movie-card-accent);
+  color: #1a2e05;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.movie-card:hover .movie-card__img,
+.movie-card:focus-within .movie-card__img {
+  transform: scale(1.07);
+}
+
+.movie-card:hover .movie-card__shade,
+.movie-card:focus-within .movie-card__shade {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+.movie-card:hover .movie-card__more,
+.movie-card:focus-within .movie-card__more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .movie-card__more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .movie-card__img,
+  .movie-card__shade,
+  .movie-card__more {
+    transition: none;
+  }
+
+  .movie-card:hover .movie-card__img,
+  .movie-card:focus-within .movie-card__img {
+    transform: none;
+  }
+}

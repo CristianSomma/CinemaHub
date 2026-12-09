@@ -1,0 +1,776 @@
+/* Shared refinements for the movie, review, search and review-writing flows. */
+
+/* Movie detail and reviews carousel */
+.movie-main {
+  width: min(var(--cinema-content-width), 100%);
+  margin-inline: auto;
+  padding-top: 116px;
+  padding-bottom: 100px;
+}
+
+.movie-hero {
+  --movie-hero-gutter: var(--cinema-page-gutter);
+  --movie-hero-ink: var(--cinema-text);
+  --movie-hero-muted: var(--cinema-muted);
+  --movie-hero-line: var(--cinema-border);
+  --movie-hero-accent: var(--cinema-accent);
+  display: block;
+  min-height: 0;
+  background: transparent;
+  color: var(--cinema-text);
+}
+
+.movie-hero__frame {
+  background: var(--cinema-surface);
+  box-shadow: var(--cinema-shadow);
+}
+
+.movie-hero__eyebrow span {
+  background: var(--cinema-accent-soft);
+  color: var(--cinema-accent);
+}
+
+.movie-hero__stars {
+  color: var(--cinema-accent);
+}
+
+.movie-hero__stock {
+  color: var(--cinema-muted);
+}
+
+.movie-hero__rating a,
+.movie-hero__stock a {
+  color: var(--cinema-text);
+  text-decoration-color: var(--cinema-accent);
+  text-underline-offset: 4px;
+}
+
+.movie-hero__add {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  border: 1px solid var(--cinema-accent);
+  border-radius: 999px;
+  background: var(--cinema-accent);
+  color: #14110c;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.movie-hero__add:hover {
+  background: #d3b47f;
+  color: #14110c;
+}
+
+.movie-hero__wish {
+  border-color: var(--cinema-border-strong);
+  border-radius: 50%;
+  background: var(--cinema-surface);
+  color: var(--cinema-text);
+}
+
+.movie-hero__perks {
+  border-color: var(--cinema-border);
+}
+
+.movie-details,
+.movie-reviews {
+  max-width: 1120px;
+}
+
+.movie-details__list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.movie-details__list > div {
+  border-color: var(--cinema-border);
+  background: var(--cinema-surface);
+}
+
+.movie-details__list dt {
+  color: var(--cinema-muted);
+}
+
+.movie-details__list dd {
+  color: var(--cinema-text);
+}
+
+.movie-reviews {
+  padding-top: 4px;
+}
+
+.movie-review-carousel {
+  position: relative;
+}
+
+.movie-review-carousel__viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  outline: none;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+}
+
+.movie-review-carousel__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.movie-review-carousel__viewport:focus-visible {
+  outline: 2px solid var(--cinema-accent);
+  outline-offset: 5px;
+  border-radius: 18px;
+}
+
+.movie-review-carousel .movie-review-carousel__track {
+  display: flex;
+  grid-template-columns: none;
+  align-items: stretch;
+  gap: 22px;
+  margin: 0;
+  padding: 2px 2px 12px;
+}
+
+.movie-review-carousel .review-card {
+  position: relative;
+  flex: 0 0 calc((100% - 22px) / 2);
+  min-width: 0;
+  min-height: 300px;
+  margin: 0;
+  border: 1px solid var(--cinema-border);
+  border-radius: 18px;
+  background: var(--cinema-surface);
+  color: var(--cinema-text);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16);
+  scroll-snap-align: start;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.movie-review-carousel .review-card--dark {
+  background: var(--cinema-surface-raised);
+}
+
+.movie-review-carousel .review-card:hover {
+  border-color: rgba(197, 163, 107, 0.55);
+  transform: translateY(-3px);
+}
+
+.review-card__hit-area {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.review-card__hit-area:focus-visible {
+  outline: 3px solid var(--cinema-accent);
+  outline-offset: 4px;
+}
+
+.movie-review-carousel .review-card__logo,
+.movie-review-carousel .review-card__role {
+  color: var(--cinema-muted);
+}
+
+.movie-review-carousel .review-card__stars {
+  color: var(--cinema-accent);
+}
+
+.movie-review-carousel .review-card__title {
+  margin: 20px 0 10px;
+  color: var(--cinema-text);
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.movie-review-carousel .review-card__quote {
+  margin: 0;
+  color: var(--cinema-muted);
+}
+
+.movie-review-carousel .review-card__quote p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.movie-review-carousel .review-card__by {
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid var(--cinema-border);
+}
+
+.movie-review-carousel .review-card__avatar {
+  background: var(--cinema-accent-soft);
+  color: var(--cinema-accent);
+}
+
+.review-card__read-more {
+  margin-left: auto;
+  color: var(--cinema-accent);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.movie-review-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.movie-review-carousel__hint {
+  margin: 0;
+  color: var(--cinema-muted);
+  font-size: 12px;
+}
+
+.movie-review-carousel__buttons {
+  display: flex;
+  gap: 9px;
+}
+
+.movie-review-carousel__button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--cinema-border-strong);
+  border-radius: 50%;
+  background: var(--cinema-surface);
+  color: var(--cinema-text);
+  font-size: 19px;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.movie-review-carousel__button:hover:not(:disabled) {
+  border-color: var(--cinema-accent);
+  background: var(--cinema-accent-soft);
+  color: var(--cinema-accent);
+}
+
+.movie-review-carousel__button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.movie-reviews__empty {
+  padding: 28px;
+  border: 1px solid var(--cinema-border);
+  border-radius: 14px;
+  color: var(--cinema-muted);
+  text-align: center;
+}
+
+/* Full review page */
+.review-detail-main {
+  width: min(940px, 100%);
+  margin-inline: auto;
+  padding: 145px var(--cinema-page-gutter) 100px;
+}
+
+.review-back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+
+.review-detail {
+  padding: clamp(24px, 5vw, 58px);
+  border: 1px solid var(--cinema-border);
+  border-radius: 20px;
+  background: var(--cinema-surface);
+  box-shadow: var(--cinema-shadow);
+}
+
+.review-detail__eyebrow {
+  color: var(--cinema-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.review-detail h1 {
+  margin: 10px 0 18px;
+  color: var(--cinema-text);
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+}
+
+.review-detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  color: var(--cinema-muted);
+  font-size: 13px;
+}
+
+.review-detail__stars {
+  color: var(--cinema-accent);
+  letter-spacing: 0.12em;
+}
+
+.review-detail__body {
+  margin-top: 32px;
+  color: var(--cinema-text);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.review-detail__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--cinema-border);
+  color: var(--cinema-muted);
+  font-size: 13px;
+}
+
+.review-detail__footer a,
+.review-back-link {
+  color: var(--cinema-accent);
+  text-decoration: none;
+}
+
+/* Review form: explicit movie context and compact title input. */
+.review-form-demo {
+  padding: 118px var(--cinema-page-gutter) 80px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(197, 163, 107, 0.1), transparent 48%), var(--cinema-bg);
+}
+
+.review-form {
+  width: min(720px, 100%);
+  max-width: 720px;
+  border: 1px solid var(--cinema-border);
+  border-radius: 22px;
+  background: var(--cinema-surface);
+  color: var(--cinema-text);
+  box-shadow: var(--cinema-shadow);
+}
+
+.review-form__logo {
+  background: var(--cinema-accent-soft);
+  color: var(--cinema-accent);
+}
+
+.review-form__eyebrow,
+.review-form__intro,
+.review-form__fine,
+.review-form__count {
+  color: var(--cinema-muted);
+}
+
+.review-form__movie {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 20px;
+  padding: 14px;
+  border: 1px solid var(--cinema-border);
+  border-radius: 14px;
+  background: var(--cinema-bg);
+}
+
+.review-form__movie-poster {
+  display: block;
+  width: 58px;
+  height: 78px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.review-form__movie-label {
+  margin: 0 0 2px;
+  color: var(--cinema-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.review-form__movie-title {
+  margin: 0;
+  color: var(--cinema-text);
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.review-form__movie-meta {
+  margin: 4px 0 0;
+  color: var(--cinema-muted);
+  font-size: 12px;
+}
+
+.review-form__movie-change {
+  margin-left: auto;
+  color: var(--cinema-accent);
+  font-size: 11px;
+  text-align: right;
+  text-decoration: none;
+}
+
+.review-form__legend {
+  color: var(--cinema-text);
+}
+
+.review-form__req,
+.review-form__opt {
+  color: var(--cinema-muted);
+}
+
+.review-form__input,
+.review-form__textarea {
+  border: 1px solid var(--cinema-border-strong);
+  border-radius: 10px;
+  background: var(--cinema-bg);
+  color: var(--cinema-text);
+  font: inherit;
+}
+
+.review-form__input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  padding: 8px 13px;
+  resize: none;
+}
+
+.review-form__textarea {
+  min-height: 140px;
+  padding: 12px 13px;
+}
+
+.review-form__input::placeholder,
+.review-form__textarea::placeholder {
+  color: #82796e;
+}
+
+.review-form__input:focus-visible,
+.review-form__textarea:focus-visible {
+  border-color: var(--cinema-accent);
+  outline: 2px solid rgba(197, 163, 107, 0.22);
+  outline-offset: 1px;
+}
+
+.review-form__submit,
+.review-form__again {
+  border-radius: 999px;
+  background: var(--cinema-accent);
+  color: #17130d;
+}
+
+.review-form__submit:hover,
+.review-form__again:hover {
+  background: #d3b47f;
+}
+
+.review-form__done-title,
+.review-form__done-text {
+  color: var(--cinema-text);
+}
+
+/* Search filters and search result list */
+.search-main {
+  padding-top: 142px;
+}
+
+.search-header {
+  margin-bottom: 30px;
+}
+
+.movie-search {
+  padding: clamp(22px, 4vw, 34px);
+  border: 1px solid var(--cinema-border);
+  border-radius: 20px;
+  background: var(--cinema-surface);
+}
+
+.movie-search__heading h2,
+.movie-search-results__header h2 {
+  margin: 0;
+  color: var(--cinema-text);
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.04em;
+}
+
+.movie-search__heading > p:last-child {
+  margin: 8px 0 0;
+  color: var(--cinema-muted);
+  font-size: 13px;
+}
+
+.movie-search__form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.movie-search__field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.movie-search__field--wide {
+  grid-column: 1 / -1;
+}
+
+.movie-search__field label {
+  color: var(--cinema-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.movie-search__field input,
+.movie-search__field select {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid var(--cinema-border-strong);
+  border-radius: 9px;
+  background: var(--cinema-bg);
+  color: var(--cinema-text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.movie-search__field input::placeholder {
+  color: #82796e;
+}
+
+.movie-search__field input:focus-visible,
+.movie-search__field select:focus-visible {
+  border-color: var(--cinema-accent);
+  outline: 2px solid rgba(197, 163, 107, 0.2);
+  outline-offset: 1px;
+}
+
+.movie-search__range {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.movie-search__range span {
+  color: var(--cinema-muted);
+}
+
+.movie-search__actions {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.movie-search__submit,
+.movie-search__reset {
+  min-height: 44px;
+  padding: 0 19px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.movie-search__submit {
+  border: 1px solid var(--cinema-accent);
+  background: var(--cinema-accent);
+  color: #17130d;
+}
+
+.movie-search__reset {
+  border: 1px solid var(--cinema-border-strong);
+  background: transparent;
+  color: var(--cinema-muted);
+}
+
+.movie-search-results {
+  margin-top: 58px;
+}
+
+.movie-search-results__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.movie-search-results__count {
+  margin: 0;
+  color: var(--cinema-muted);
+  font-size: 12px;
+}
+
+.movie-search-results__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.movie-search-card {
+  display: flex;
+  min-width: 0;
+  gap: 17px;
+  padding: 13px;
+  overflow: hidden;
+  border: 1px solid var(--cinema-border);
+  border-radius: 15px;
+  background: var(--cinema-surface);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.movie-search-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(197, 163, 107, 0.55);
+}
+
+.movie-search-card__poster {
+  display: block;
+  width: 104px;
+  min-height: 146px;
+  flex: 0 0 104px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.movie-search-card__content {
+  min-width: 0;
+  align-self: center;
+}
+
+.movie-search-card__genre {
+  margin: 0 0 4px;
+  color: var(--cinema-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.movie-search-card__title {
+  margin: 0;
+  color: var(--cinema-text);
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.movie-search-card__director,
+.movie-search-card__details {
+  margin: 6px 0 0;
+  color: var(--cinema-muted);
+  font-size: 11px;
+}
+
+.movie-search-card__synopsis {
+  display: -webkit-box;
+  margin: 8px 0 0;
+  overflow: hidden;
+  color: var(--cinema-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.movie-search-results__empty {
+  padding: 35px;
+  border: 1px dashed var(--cinema-border-strong);
+  border-radius: 14px;
+  color: var(--cinema-muted);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .movie-search__form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .movie-search-results__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .movie-main {
+    padding-top: 100px;
+  }
+  .movie-details__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .movie-review-carousel .review-card {
+    flex-basis: 100%;
+  }
+  .review-form-demo {
+    padding-top: 100px;
+  }
+  .review-form__movie {
+    flex-wrap: wrap;
+  }
+  .review-form__movie-change {
+    flex-basis: 100%;
+    margin-left: 74px;
+    text-align: left;
+  }
+  .movie-search__form {
+    grid-template-columns: 1fr;
+  }
+  .movie-search__field--wide,
+  .movie-search__actions {
+    grid-column: auto;
+  }
+  .movie-search-card__poster {
+    width: 82px;
+    min-height: 124px;
+    flex-basis: 82px;
+  }
+  .movie-review-carousel__controls {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .movie-review-carousel__viewport {
+    scroll-behavior: auto;
+  }
+  .movie-review-carousel .review-card,
+  .movie-search-card {
+    transition: none;
+  }
+}
+
+.movie-hero__wish.is-saved {
+  border-color: rgba(197, 163, 107, .55);
+  background: var(--cinema-accent-soft);
+  color: var(--cinema-accent);
+}
+
+.review-form__done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}

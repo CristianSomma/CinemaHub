@@ -1,0 +1,776 @@
+/* hero-06 - Colorlib
+ * Every style this snippet uses, and nothing else. No framework, no build step.
+ */
+
+/* Keeps a host page's framework base styles (Bootstrap's reboot) off this
+   snippet: every element starts from the browser default, then this sheet
+   styles it. On its own page it changes nothing. */
+:where(html)
+  :is(
+    html,
+    body,
+    div,
+    span,
+    p,
+    a,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    label,
+    input,
+    select,
+    option,
+    optgroup,
+    textarea,
+    button,
+    form,
+    fieldset,
+    legend,
+    ul,
+    ol,
+    li,
+    dl,
+    dt,
+    dd,
+    figure,
+    figcaption,
+    section,
+    article,
+    header,
+    footer,
+    nav,
+    main,
+    aside,
+    strong,
+    b,
+    em,
+    i,
+    small,
+    sub,
+    sup,
+    blockquote,
+    pre,
+    code,
+    picture,
+    progress,
+    output,
+    summary,
+    details,
+    address,
+    abbr,
+    mark
+  ),
+:is(html, body) {
+  all: revert;
+}
+:where(html) input::-webkit-datetime-edit,
+:where(html) input::-webkit-datetime-edit-fields-wrapper,
+:where(html) input::-webkit-datetime-edit-text,
+:where(html) input::-webkit-datetime-edit-month-field,
+:where(html) input::-webkit-datetime-edit-day-field,
+:where(html) input::-webkit-datetime-edit-year-field {
+  all: revert;
+}
+/* Chrome maps the hidden attribute to display:none below author styles, so the
+   revert above would show every hidden element. Put it back at the weight of
+   one class: the snippet's own class rules can still override it, as they
+   could the browser default. */
+:where(html) [hidden]:where(:not([hidden="until-found" i])) {
+  display: none;
+}
+:where(html) :is(img, svg) {
+  vertical-align: revert;
+}
+:where(html)
+  :is(img, table, thead, tbody, tfoot, tr, th, td, caption, hr, iframe, video) {
+  box-sizing: revert;
+}
+:where(html) img {
+  border-style: revert;
+}
+:where(html) table {
+  border-collapse: revert;
+  caption-side: revert;
+}
+:where(html) caption {
+  padding-top: revert;
+  padding-bottom: revert;
+  color: revert;
+  text-align: revert;
+}
+:where(html) th {
+  text-align: revert;
+}
+:where(html) :is(thead, tbody, tfoot, tr, td, th) {
+  border-color: revert;
+  border-style: revert;
+  border-width: revert;
+}
+:where(html) hr {
+  margin: revert;
+  color: revert;
+  background-color: revert;
+  border: revert;
+  opacity: revert;
+  height: revert;
+  overflow: revert;
+}
+
+/* Font locale non incluso nel pacchetto sorgente: viene usato il font di fallback del tema. */
+
+/* Font locale non incluso nel pacchetto sorgente: viene usato il font di fallback del tema. */
+
+/* Font locale non incluso nel pacchetto sorgente: viene usato il font di fallback del tema. */
+
+/* Font locale non incluso nel pacchetto sorgente: viene usato il font di fallback del tema. */
+
+/* Font locale non incluso nel pacchetto sorgente: viene usato il font di fallback del tema. */
+
+/* Font locale non incluso nel pacchetto sorgente: viene usato il font di fallback del tema. */
+
+/* Font locale non incluso nel pacchetto sorgente: viene usato il font di fallback del tema. */
+
+/* Font locale non incluso nel pacchetto sorgente: viene usato il font di fallback del tema. */
+
+/* Font locale non incluso nel pacchetto sorgente: viene usato il font di fallback del tema. */
+
+/* Font locale non incluso nel pacchetto sorgente: viene usato il font di fallback del tema. */
+
+.cl-icon {
+  height: 1em;
+  width: auto;
+  fill: currentColor;
+  display: inline-block;
+}
+
+body {
+  margin: 0;
+  background: #f3f2ee;
+  font-family:
+    "Sora",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+.movie-hero {
+  --movie-hero-bg: #f3f2ee;
+  --movie-hero-ink: #17171a;
+  --movie-hero-muted: #5a5a60;
+  --movie-hero-line: #dfddd6;
+  --movie-hero-accent: #e4572e;
+  --movie-hero-gutter: clamp(16px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--movie-hero-bg);
+  color: var(--movie-hero-ink);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.movie-hero *,
+.movie-hero *::before,
+.movie-hero *::after {
+  box-sizing: border-box;
+}
+
+.movie-hero a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.movie-hero ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.movie-hero a:focus-visible,
+.movie-hero button:focus-visible {
+  outline: 2px solid var(--movie-hero-ink);
+  outline-offset: 3px;
+}
+
+.movie-hero__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.movie-hero__bar {
+  position: relative;
+  z-index: 5;
+  background: var(--movie-hero-ink);
+  color: #f3f2ee;
+}
+
+.movie-hero__bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px var(--movie-hero-gutter);
+}
+
+.movie-hero__logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.movie-hero__logo span {
+  margin-left: 2px;
+  color: #ff8a65;
+  font-weight: 300;
+}
+
+.movie-hero__nav {
+  margin: 0 auto;
+}
+
+.movie-hero__links {
+  display: flex;
+  gap: 6px;
+}
+
+.movie-hero__link {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: #c9c8c2;
+  font-size: 14.5px;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.movie-hero__link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.movie-hero__link[aria-current="page"] {
+  color: #fff;
+  font-weight: 600;
+}
+
+.movie-hero__bar a:focus-visible,
+.movie-hero__bar button:focus-visible {
+  outline-color: #fff;
+}
+
+.movie-hero__tools {
+  display: flex;
+  gap: 6px;
+}
+
+.movie-hero__icon-btn,
+.movie-hero__menu-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #f3f2ee;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.movie-hero__icon-btn:hover,
+.movie-hero__menu-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.movie-hero__cart-count {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: #ff8a65;
+  color: #17171a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.movie-hero__menu-btn {
+  display: none;
+}
+
+.movie-hero__menu-close {
+  display: none;
+}
+
+.movie-hero__bar.is-open .movie-hero__menu-open {
+  display: none;
+}
+
+.movie-hero__bar.is-open .movie-hero__menu-close {
+  display: block;
+}
+
+.movie-hero__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+
+.movie-hero__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 56px) var(--movie-hero-gutter) clamp(40px, 5vw, 64px);
+}
+
+.movie-hero__media {
+  position: relative;
+}
+
+.movie-hero__frame {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #1c1d21;
+  aspect-ratio: 5 / 4;
+  box-shadow: 0 30px 60px -30px rgba(23, 23, 26, 0.45);
+}
+
+.movie-hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    opacity 0.3s ease,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.movie-hero__frame.is-swapping .movie-hero__img {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.movie-hero__caption {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--movie-hero-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.movie-hero__caption-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--movie-hero-current, #1c1d21);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15) inset;
+}
+
+.movie-hero__badges {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.movie-hero__badges li {
+  display: grid;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  line-height: 1.3;
+}
+
+.movie-hero__badges strong {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.movie-hero__badges span {
+  color: var(--movie-hero-muted);
+  font-size: 12.5px;
+}
+
+.movie-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--movie-hero-muted);
+  font-size: 13.5px;
+}
+
+.movie-hero__eyebrow span {
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--movie-hero-ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.movie-hero__title {
+  margin: 14px 0 10px;
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.3rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+}
+
+.movie-hero__rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--movie-hero-muted);
+  font-size: 14px;
+}
+
+.movie-hero__rating a {
+  color: var(--movie-hero-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.movie-hero__stars {
+  color: #b45309;
+  letter-spacing: 1px;
+}
+
+.movie-hero__price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 22px 0 0;
+}
+
+.movie-hero__now {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.movie-hero__was {
+  color: #6b6b72;
+  font-size: 18px;
+}
+
+.movie-hero__save {
+  align-self: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fde2d8;
+  color: #9a3412;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.movie-hero__desc {
+  max-width: 32em;
+  margin: 14px 0 0;
+  color: var(--movie-hero-muted);
+}
+
+.movie-hero__colours {
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.movie-hero__legend {
+  padding: 0;
+  font-size: 14px;
+}
+
+.movie-hero__swatches {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.movie-hero__swatch {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.movie-hero__swatch::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--sw);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12) inset;
+  transition: inset 0.2s;
+}
+
+.movie-hero__swatch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  transition: border-color 0.2s;
+}
+
+.movie-hero__swatch:hover::after {
+  border-color: #b7b5ad;
+}
+
+.movie-hero__swatch:has(:checked)::after {
+  border-color: var(--movie-hero-ink);
+}
+
+.movie-hero__swatch:has(:checked)::before {
+  inset: 6px;
+}
+
+.movie-hero__swatch:has(:focus-visible) {
+  outline: 2px solid var(--movie-hero-accent);
+  outline-offset: 3px;
+}
+
+.movie-hero__radio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.movie-hero__stock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  color: #166534;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.movie-hero__stock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.movie-hero__stock.is-low {
+  color: #9a3412;
+}
+
+.movie-hero__stock.is-low .movie-hero__stock-dot {
+  background: var(--movie-hero-accent);
+}
+
+.movie-hero__buy {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.movie-hero__add {
+  flex: 1;
+  max-width: 340px;
+  height: 56px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--movie-hero-ink);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.15s;
+}
+
+.movie-hero__add:hover {
+  background: #33333a;
+}
+
+.movie-hero__add:active {
+  transform: scale(0.98);
+}
+
+.movie-hero__wish {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1.5px solid var(--movie-hero-line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--movie-hero-ink);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.movie-hero__wish:hover {
+  border-color: var(--movie-hero-ink);
+}
+
+.movie-hero__wish[aria-pressed="true"] {
+  color: #c2410c;
+  border-color: #c2410c;
+}
+
+.movie-hero__wish[aria-pressed="true"] path {
+  fill: currentColor;
+}
+
+.movie-hero__perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 24px !important;
+  padding-top: 20px !important;
+  border-top: 1px solid var(--movie-hero-line);
+  color: var(--movie-hero-muted);
+  font-size: 13.5px;
+}
+
+.movie-hero__perks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .movie-hero__hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .movie-hero__bar.is-enhanced .movie-hero__menu-btn {
+    display: grid;
+  }
+
+  .movie-hero__bar.is-enhanced .movie-hero__tools {
+    margin-left: auto;
+  }
+
+  .movie-hero__bar.is-enhanced .movie-hero__nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    padding: 8px var(--movie-hero-gutter) 18px;
+    background: var(--movie-hero-ink);
+  }
+
+  .movie-hero__bar.is-enhanced.is-open .movie-hero__nav {
+    display: block;
+  }
+
+  .movie-hero__bar.is-enhanced .movie-hero__links {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .movie-hero__bar.is-enhanced .movie-hero__link {
+    padding: 14px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 17px;
+  }
+
+  .movie-hero__bar:not(.is-enhanced) .movie-hero__bar-inner {
+    flex-wrap: wrap;
+  }
+
+  .movie-hero__bar:not(.is-enhanced) .movie-hero__links {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 520px) {
+  .movie-hero__hero {
+    padding-top: 12px;
+    gap: 24px;
+  }
+
+  .movie-hero__frame {
+    border-radius: 22px;
+    aspect-ratio: 1;
+  }
+
+  .movie-hero__badges {
+    position: static;
+    margin-top: 10px;
+    gap: 8px;
+  }
+
+  .movie-hero__badges li {
+    padding: 10px;
+    background: #fff;
+  }
+
+  .movie-hero__badges strong {
+    font-size: 16px;
+  }
+
+  .movie-hero__badges span {
+    font-size: 11.5px;
+  }
+
+  .movie-hero__add {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .movie-hero *,
+  .movie-hero *::before,
+  .movie-hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

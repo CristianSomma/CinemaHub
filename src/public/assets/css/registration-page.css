@@ -1,0 +1,471 @@
+/* registration-page-03 - Colorlib
+ * Every style this snippet uses, and nothing else. No framework, no build step.
+ */
+
+/* Keeps a host page's framework base styles (Bootstrap's reboot) off this
+   snippet: every element starts from the browser default, then this sheet
+   styles it. On its own page it changes nothing. */
+:where(html)
+  :is(
+    html,
+    body,
+    div,
+    span,
+    p,
+    a,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    label,
+    input,
+    select,
+    option,
+    optgroup,
+    textarea,
+    button,
+    form,
+    fieldset,
+    legend,
+    ul,
+    ol,
+    li,
+    dl,
+    dt,
+    dd,
+    figure,
+    figcaption,
+    section,
+    article,
+    header,
+    footer,
+    nav,
+    main,
+    aside,
+    strong,
+    b,
+    em,
+    i,
+    small,
+    sub,
+    sup,
+    blockquote,
+    pre,
+    code,
+    picture,
+    progress,
+    output,
+    summary,
+    details,
+    address,
+    abbr,
+    mark
+  ),
+:is(html, body) {
+  all: revert;
+}
+:where(html) input::-webkit-datetime-edit,
+:where(html) input::-webkit-datetime-edit-fields-wrapper,
+:where(html) input::-webkit-datetime-edit-text,
+:where(html) input::-webkit-datetime-edit-month-field,
+:where(html) input::-webkit-datetime-edit-day-field,
+:where(html) input::-webkit-datetime-edit-year-field {
+  all: revert;
+}
+/* Chrome maps the hidden attribute to display:none below author styles, so the
+   revert above would show every hidden element. Put it back at the weight of
+   one class: the snippet's own class rules can still override it, as they
+   could the browser default. */
+:where(html) [hidden]:where(:not([hidden="until-found" i])) {
+  display: none;
+}
+:where(html) :is(img, svg) {
+  vertical-align: revert;
+}
+:where(html)
+  :is(img, table, thead, tbody, tfoot, tr, th, td, caption, hr, iframe, video) {
+  box-sizing: revert;
+}
+:where(html) img {
+  border-style: revert;
+}
+:where(html) table {
+  border-collapse: revert;
+  caption-side: revert;
+}
+:where(html) caption {
+  padding-top: revert;
+  padding-bottom: revert;
+  color: revert;
+  text-align: revert;
+}
+:where(html) th {
+  text-align: revert;
+}
+:where(html) :is(thead, tbody, tfoot, tr, td, th) {
+  border-color: revert;
+  border-style: revert;
+  border-width: revert;
+}
+:where(html) hr {
+  margin: revert;
+  color: revert;
+  background-color: revert;
+  border: revert;
+  opacity: revert;
+  height: revert;
+  overflow: revert;
+}
+
+/* Font locale non incluso nel pacchetto sorgente: viene usato il font di fallback del tema. */
+
+/* Font locale non incluso nel pacchetto sorgente: viene usato il font di fallback del tema. */
+
+/* Font locale non incluso nel pacchetto sorgente: viene usato il font di fallback del tema. */
+
+/* Font locale non incluso nel pacchetto sorgente: viene usato il font di fallback del tema. */
+
+.cl-icon {
+  height: 1em;
+  width: auto;
+  fill: currentColor;
+  display: inline-block;
+}
+
+body {
+  margin: 0;
+  background: #f6f1e7;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    sans-serif;
+}
+
+.auth-register-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(40px, 8vh, 88px) 20px 40px;
+}
+
+.auth-register {
+  --auth-register-ink: #1f1a14;
+  --auth-register-muted: #5c5346;
+  --auth-register-rule: #b9ad98;
+  --auth-register-accent: #8a3b12;
+  --auth-register-ok: #2f6b2f;
+  --auth-register-error: #a3261a;
+  width: 100%;
+  max-width: 440px;
+  color: var(--auth-register-ink);
+  line-height: 1.55;
+}
+
+.auth-register *,
+.auth-register *::before,
+.auth-register *::after {
+  box-sizing: border-box;
+}
+
+.auth-register [hidden] {
+  display: none !important;
+}
+
+.auth-register__vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.auth-register__brand {
+  margin: 0 0 56px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.auth-register__brand span {
+  color: var(--auth-register-accent);
+}
+
+.auth-register__title {
+  margin: 0 0 12px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(40px, 7vw, 56px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.auth-register__sub {
+  margin: 0 0 40px;
+  color: var(--auth-register-muted);
+  font-size: 17px;
+}
+
+.auth-register__field {
+  margin-bottom: 26px;
+}
+
+.auth-register__label {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--auth-register-muted);
+  font-size: 14px;
+}
+
+.auth-register__input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1.5px solid var(--auth-register-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--auth-register-ink);
+  font: inherit;
+  font-size: 19px;
+  transition: border-color 0.15s ease;
+}
+
+.auth-register__input:hover {
+  border-bottom-color: #8e8270;
+}
+
+.auth-register__input:focus {
+  outline: none;
+  border-bottom-color: var(--auth-register-ink);
+  box-shadow: 0 1.5px 0 var(--auth-register-ink);
+}
+
+.auth-register__email,
+.auth-register__pw {
+  position: relative;
+}
+
+.auth-register__email .auth-register__input {
+  padding-right: 36px;
+}
+
+.auth-register__pw .auth-register__input {
+  padding-right: 72px;
+}
+
+.auth-register__badge {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border-radius: 50%;
+}
+
+.auth-register__badge.is-checking {
+  border: 2px solid var(--auth-register-rule);
+  border-top-color: var(--auth-register-ink);
+  animation: auth-register-spin 0.7s linear infinite;
+}
+
+.auth-register__badge.is-ok {
+  background: var(--auth-register-ok)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E")
+    center / 13px no-repeat;
+}
+
+.auth-register__badge.is-taken {
+  background: var(--auth-register-error)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E")
+    center / 12px no-repeat;
+}
+
+@keyframes auth-register-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.auth-register__avail {
+  min-height: 0;
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+
+.auth-register__avail.is-ok {
+  color: var(--auth-register-ok);
+}
+
+.auth-register__avail.is-taken {
+  color: var(--auth-register-error);
+}
+
+.auth-register__avail.is-checking {
+  color: var(--auth-register-muted);
+}
+
+.auth-register__show {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  min-height: 34px;
+  margin-top: -17px;
+  padding: 0 10px;
+  border: 1px solid var(--auth-register-rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--auth-register-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.auth-register__show:hover {
+  background: #efe8da;
+}
+
+.auth-register__show[aria-pressed="true"] {
+  border-color: var(--auth-register-ink);
+  background: var(--auth-register-ink);
+  color: #f6f1e7;
+}
+
+.auth-register__hint {
+  margin: 6px 0 0;
+  color: var(--auth-register-muted);
+  font-size: 13px;
+}
+
+.auth-register__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.auth-register__check input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--auth-register-ink);
+}
+
+.auth-register__check--soft {
+  margin-bottom: 36px;
+  color: var(--auth-register-muted);
+}
+
+.auth-register__link {
+  color: var(--auth-register-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  border-radius: 2px;
+}
+
+.auth-register__link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.auth-register__submit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--auth-register-ink);
+  color: #f6f1e7;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.auth-register__submit:hover {
+  background: var(--auth-register-accent);
+}
+
+.auth-register__foot {
+  margin: 28px 0 0;
+  color: var(--auth-register-muted);
+  font-size: 15px;
+}
+
+.auth-register__show:focus-visible,
+.auth-register__check input:focus-visible,
+.auth-register__link:focus-visible,
+.auth-register__submit:focus-visible {
+  outline: 2px solid var(--auth-register-ink);
+  outline-offset: 3px;
+}
+
+.auth-register__error {
+  margin: 6px 0 0;
+  color: var(--auth-register-error);
+  font-size: 14px;
+}
+
+.auth-register__error:empty {
+  display: none;
+}
+
+.auth-register__field.is-error .auth-register__input {
+  border-bottom-color: var(--auth-register-error);
+}
+
+.auth-register__done:focus {
+  outline: none;
+}
+
+.auth-register__done:focus-visible {
+  outline: 2px solid var(--auth-register-ink);
+  outline-offset: 8px;
+}
+
+.auth-register__quote {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--auth-register-accent);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+}
+
+.auth-register__demo {
+  margin: 48px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #ddd3c2;
+  color: #6b6153;
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-register__badge.is-checking {
+    animation-duration: 2.4s;
+  }
+
+  .auth-register *,
+  .auth-register *::before,
+  .auth-register *::after {
+    transition: none !important;
+  }
+}
